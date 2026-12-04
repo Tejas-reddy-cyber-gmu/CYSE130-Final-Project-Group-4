@@ -343,10 +343,6 @@
 # Scenes 1 through 3 - Talha 
 
 
-player = None
-scene_number = 0
-
-
 class Player:
     def __init__(self, name, planet):
         self.name = name
@@ -356,28 +352,27 @@ class Player:
         self.inventory = []
 
 
-def get_word(message):
+def get_choice(message, valid_choices):
     while True:
         try:
-            word = input(message).strip()
+            choice = int(input(message).strip())
 
-            if word == "" or not word.replace(" ", "").isalpha():
-                raise ValueError
-
-            return word.title()
-
+            if choice in valid_choices:
+                return choice
+            else:
+                print("That is not one of the choices. Try again.")
         except ValueError:
-            print("Please enter letters only. Try again.\n")
+            print("Please enter a number.")
 
 
-def get_choice(message, valid_choices):
-    choice = input(message).strip()
+def get_text(message):
+    text = input(message).strip()
 
-    while choice not in valid_choices:
-        print("That is not one of the choices. Try again.")
-        choice = input(message).strip()
+    while text == "":
+        print("Please enter something.")
+        text = input(message).strip()
 
-    return choice
+    return text
 
 
 def add_item(player, item):
@@ -405,9 +400,6 @@ def show_status(player):
 
 
 def new_game():
-    global player
-    global scene_number
-
     print("\n" + "=" * 60)
     print("              ESCAPE FROM MASON")
     print("=" * 60)
@@ -438,21 +430,20 @@ def new_game():
     print("continue their journey without you.")
     print("\nYou have one night to find the beacon and get home.")
 
-    player_name = get_word("\nEnter your character's name: ")
-    home_planet = get_word("Enter your home planet's name: ")
+    player_name = get_text("\nEnter your character's name: ")
+    home_planet = get_text("Enter your home planet's name: ")
 
     player = Player(player_name, home_planet)
-    scene_number = 2
 
     print("\nWelcome,", player.name + "!")
     print("Your home planet is", player.planet + ".")
     print("Choose Continue Story from the main menu to begin Scene 2.")
     show_status(player)
 
+    return player
+
 
 def johnson_center(player):
-    global scene_number
-
     print("\n" + "=" * 60)
     print("SCENE 2 - JOHNSON CENTER: MEETING REBECCA LANE")
     print("=" * 60)
@@ -492,13 +483,12 @@ def johnson_center(player):
     print("You finally have a lead on your missing key.")
 
     add_item(player, "Campus Map")
-    scene_number = 3
     show_status(player)
+
+    return 3
 
 
 def innovation_hall(player):
-    global scene_number
-
     print("\n" + "=" * 60)
     print("SCENE 3 - INNOVATION HALL: MEETING TANVIR ARAFIN")
     print("=" * 60)
@@ -536,9 +526,9 @@ def innovation_hall(player):
         print("2. The password must contain only numbers")
         print("3. The else statement should be removed")
 
-        answer = get_choice("Choose an answer: ", ["1", "2", "3"])
+        answer = get_choice("Choose an answer: ", [1, 2, 3])
 
-        if answer == "1":
+        if answer == 1:
             print("\nCorrect!")
             print("The single equals sign assigns a value.")
             print("The double equals sign compares two values.")
@@ -568,26 +558,32 @@ def innovation_hall(player):
     print("of your journey.'")
     print("\nYou thank Tanvir and continue toward Enterprise Hall.")
 
-    scene_number = 4
     show_status(player)
 
     print("\nYou have completed the first three scenes.")
     print("Scene 4 - Enterprise Hall can be added next.")
 
+    return 4
 
-def continue_story():
+
+def continue_story(player, scene_number):
     if player is None:
         print("\nStart a new game first.\n")
+        return scene_number
     elif scene_number == 2:
-        johnson_center(player)
+        return johnson_center(player)
     elif scene_number == 3:
-        innovation_hall(player)
+        return innovation_hall(player)
     else:
         print("\nThe first three scenes are complete.")
         print("Scene 4 has not been added yet.\n")
+        return scene_number
 
 
 def main_menu():
+    player = None
+    scene_number = 0
+
     while True:
         print("\n" + "=" * 45)
         print("ESCAPE FROM MASON MAIN MENU")
@@ -599,14 +595,15 @@ def main_menu():
 
         menu_choice = get_choice(
             "Choose an option: ",
-            ["1", "2", "3", "4"]
+            [1, 2, 3, 4]
         )
 
-        if menu_choice == "1":
-            new_game()
-        elif menu_choice == "2":
-            continue_story()
-        elif menu_choice == "3":
+        if menu_choice == 1:
+            player = new_game()
+            scene_number = 2
+        elif menu_choice == 2:
+            scene_number = continue_story(player, scene_number)
+        elif menu_choice == 3:
             if player is None:
                 print("\nStart a new game first.\n")
             else:
