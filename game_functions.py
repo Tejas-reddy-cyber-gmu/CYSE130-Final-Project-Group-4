@@ -338,9 +338,8 @@
 #     # Quit
 #     pass
 
-# main_menu()
-
-# Scenes 1 through 3 - Talha 
+# Escape From Mason
+# Scenes 1 through 3 - Talha
 
 
 class Player:
@@ -356,7 +355,6 @@ def get_choice(message, valid_choices):
     while True:
         try:
             choice = int(input(message).strip())
-
             if choice in valid_choices:
                 return choice
             else:
@@ -367,35 +365,31 @@ def get_choice(message, valid_choices):
 
 def get_text(message):
     text = input(message).strip()
-
     while text == "":
         print("Please enter something.")
         text = input(message).strip()
-
     return text
 
 
 def add_item(player, item):
     if item not in player.inventory:
         player.inventory.append(item)
-        print(item, "was added to your inventory!")
+        print("\n", item, "was added to your inventory!")
 
 
 def show_status(player):
     print("\n" + "-" * 45)
-    print("PLAYER STATUS")
+    print("PLAYER STATS")
     print("Name:", player.name)
     print("Home Planet:", player.planet)
     print("Health:", player.health)
     print("Energy:", player.energy)
-
     if len(player.inventory) == 0:
         print("Inventory: None")
     else:
         print("Inventory:")
         for item in player.inventory:
             print("-", item)
-
     print("-" * 45)
 
 
@@ -412,34 +406,35 @@ def new_game():
     print("\nEverything is going smoothly until an unexpected")
     print("malfunction occurs.")
     print("\nBefore you can react, the emergency ejection system")
-    print("activates and launches you out of the spaceship.")
-    print("You are sent hurtling toward an unfamiliar planet.")
+    print("activates, launching you out of the spaceship and sending")
+    print("you hurtling toward an unfamiliar planet.")
     print("\nDuring the ejection, a small piece of advanced technology")
-    print("from your ship is also thrown out.")
-    print("It breaks apart into three separate components and scatters")
-    print("across the area.")
-    print("You also lose your key, which is actually a homing beacon.")
+    print("from your ship is also thrown out. As it falls toward the")
+    print("planet, it breaks apart into three separate components,")
+    print("scattering across the area.")
+    print("You also lose your key, which is a homing beacon.")
     print("\nA few moments later, you crash-land directly in front")
     print("of a building.")
-    print("You slowly get back up, dust yourself off, and look around.")
+    print("\nYou slowly get back up, dust yourself off, and look around.")
     print("\nWelcome to Earth. Welcome to George Mason University.")
     print("\nUnfortunately, things just got a little more complicated.")
-    print("Your crew will wait until sunrise for you to activate")
+    print("\nAccording to your spaceship's emergency protocol, the")
+    print("remaining crew will wait until sunrise for you to activate")
     print("your homing beacon.")
-    print("If you fail, they will assume you did not survive and")
-    print("continue their journey without you.")
-    print("\nYou have one night to find the beacon and get home.")
+    print("\nIf you fail to do so by sunrise, they will assume you")
+    print("didn't survive and continue their journey without you.")
+    print("\nYou have one night to figure out what happened, find a way")
+    print("to contact your ship, and get home.")
 
     player_name = get_text("\nEnter your character's name: ")
     home_planet = get_text("Enter your home planet's name: ")
-
     player = Player(player_name, home_planet)
 
     print("\nWelcome,", player.name + "!")
     print("Your home planet is", player.planet + ".")
+    print("Your mission is to recover your homing beacon before sunrise.")
     print("Choose Continue Story from the main menu to begin Scene 2.")
     show_status(player)
-
     return player
 
 
@@ -448,43 +443,45 @@ def johnson_center(player):
     print("SCENE 2 - JOHNSON CENTER: MEETING REBECCA LANE")
     print("=" * 60)
 
-    print("\nA member of the GMU Cybersecurity Department notices")
-    print("you looking around outside the Johnson Center.")
-    print("\nRebecca: 'Hey, are you okay? You look pretty lost.'")
-    print("Rebecca: 'Are you trying to find somewhere?'")
+    print("\nA member of the GMU Cybersecurity Department notices you")
+    print("looking around outside the Johnson Center and approaches.")
+    print("\nRebecca: 'Hey, are you okay? You look pretty lost.")
+    print("Are you trying to find somewhere?'")
     print("\nYou explain that you are not from Earth and that you were")
     print("accidentally ejected from your spaceship.")
-    print("As you describe what happened, you reach for your return key.")
-    print("That is when you realize it is missing.")
+    print("As you describe what happened, you reach for your return key,")
+    print("only to realize that it is missing.")
     print("\nYou explain that the key is actually a homing beacon.")
-    print("Without it, your spaceship cannot locate you, and you")
-    print("will not be able to return to", player.planet + ".")
-    print("\nRebecca: 'Wait, a spaceship? Okay, that's a new one.'")
-    print("Rebecca: 'What does this key look like? And what is your name?'")
-    print("\nYou: 'I am", player.name + ".'")
-    print("You describe the device as best you can.")
-    print("\nRebecca: 'Hold on... I think I saw something like that.'")
-    print("Rebecca: 'Professor Saad was near the Johnson Center earlier.'")
-    print("Rebecca: 'He was examining a strange-looking device and")
-    print("took it toward Horizon Hall. Maybe that is your key.'")
+    print("Without it, your spaceship cannot locate you, and you won't")
+    print("be able to get home.")
+    print("\nRebecca: 'Wait, a spaceship? Okay, that's a new one.")
+    print("What does this key look like? And what is your name?'")
+    print("\nYou: 'I am", player.name + ",' and you describe the device")
+    print("as best you can.")
+    print("\nRebecca: 'Hold on... I think I might have seen something")
+    print("like that. Professor Saad was near the Johnson Center")
+    print("earlier, examining a strange-looking device. He seemed")
+    print("pretty interested in it and took it with him toward")
+    print("Horizon Hall. Maybe that is your key.'")
     print("\nYou ask Rebecca how to get to Horizon Hall.")
-    print("\nRebecca explains that the Cybersecurity Department is hosting")
-    print("a campus-wide Capture the Flag event.")
-    print("Staff members are running challenges and checkpoints at")
-    print("different buildings.")
-    print("Most entrances to Horizon Hall are restricted, so you must")
-    print("take the longer route around campus.")
+    print("\nRebecca: 'That's where things get complicated. The")
+    print("Cybersecurity Department is hosting a campus-wide Capture")
+    print("the Flag event. Staff members are stationed at different")
+    print("buildings, running challenges and checkpoints. Students are")
+    print("moving all over campus trying to solve them. Most of the")
+    print("entrances to Horizon Hall are restricted for the event, so")
+    print("you'll have to take the longer route around campus.'")
     print("\nRebecca pulls out a campus map and marks a few locations.")
-    print("\nRebecca: 'Here, take this.'")
-    print("Rebecca: 'Start at Innovation Hall and look for Tanvir.'")
-    print("Rebecca: 'He is running one of the CTF checkpoints there.'")
-    print("Rebecca: 'He might be able to help you reach Horizon Hall.'")
+    print("\nRebecca: 'Here, take this. Start at Innovation Hall and")
+    print("look for Tanvir. He's running one of the CTF checkpoints")
+    print("there. He might be able to help you out. From there, you")
+    print("can work your way across campus toward Horizon Hall.'")
     print("\nYou take the map and thank Rebecca.")
-    print("You finally have a lead on your missing key.")
+    print("You finally have a lead on your missing key and a place")
+    print("to start.")
 
     add_item(player, "Campus Map")
     show_status(player)
-
     return 3
 
 
@@ -494,25 +491,27 @@ def innovation_hall(player):
     print("=" * 60)
 
     print("\nFollowing Rebecca's map, you make your way to Innovation Hall.")
-    print("Inside, you find Tanvir overseeing one of the CTF checkpoints.")
-    print("\nTanvir: 'Hey! Are you here for the CTF?'")
-    print("Tanvir: 'We have a few challenges running today.'")
-    print("Tanvir: 'You look like you could use a challenge.'")
-    print("\nYou explain that you are trying to reach Professor Saad")
-    print("at Horizon Hall.")
-    print("You tell Tanvir that Saad has your return key.")
-    print("You also explain that three pieces of your ship's technology")
-    print("were scattered during the ejection.")
-    print("\nTanvir: 'That is quite strange.'")
-    print("Tanvir: 'We have actually had some unusual activity today.'")
-    print("Tanvir: 'Professor Saad is at Horizon Hall, but getting there")
-    print("will not be easy because of the CTF restrictions.'")
-    print("\nTanvir points toward a malfunctioning security device.")
-    print("\nTanvir: 'Its security program keeps throwing errors.'")
-    print("Tanvir: 'Think you can figure out what is wrong?'")
+    print("\nInside, you find Tanvir, a member of the GMU Cybersecurity")
+    print("Department, overseeing one of the campus-wide CTF checkpoints.")
+    print("\nTanvir: 'Hey! Are you here for the CTF? We've got a few")
+    print("challenges running today. You look like you could use")
+    print("a challenge.'")
+    print("\nYou explain that you are trying to reach Professor Saad at")
+    print("Horizon Hall. You tell Tanvir that Saad has something")
+    print("important that belongs to you: your return key.")
+    print("You also mention the strange technology that broke apart")
+    print("during your ejection.")
+    print("\nTanvir: 'That's quite strange. We've actually had some")
+    print("unusual activity around campus today. And Professor Saad?")
+    print("He's over at Horizon Hall. Unfortunately, getting there")
+    print("won't be easy with the CTF restrictions. But before I")
+    print("can help you, I've got a problem of my own.'")
+    print("\nTanvir points toward a malfunctioning security device that")
+    print("is blocking part of the checkpoint.")
+    print("\nTanvir: 'I need to get it working again, but its security")
+    print("program keeps throwing errors. Think you can figure it out?'")
 
     correct_answer = False
-
     while correct_answer == False:
         print("\nThe security program contains this code:")
         print('password = "mason123"')
@@ -520,49 +519,46 @@ def innovation_hall(player):
         print('    print("Access Granted")')
         print('else:')
         print('    print("Access Denied")')
-
-        print("\nWhat is wrong with the code?")
-        print("1. The condition needs == instead of =")
+        print("\nTanvir: 'This program is not working. Can you figure out")
+        print("what is wrong?'")
+        print("\n1. The condition needs == instead of =")
         print("2. The password must contain only numbers")
         print("3. The else statement should be removed")
 
         answer = get_choice("Choose an answer: ", [1, 2, 3])
-
         if answer == 1:
-            print("\nCorrect!")
-            print("The single equals sign assigns a value.")
-            print("The double equals sign compares two values.")
-            print("\nTanvir: 'Exactly! Nice catch.'")
-            print("Tanvir: 'Looks like you know your way around Python.'")
+            print("\nYou inspect the code and identify the issue.")
+            print("The condition uses a single equals sign instead of a")
+            print("double equals sign. You explain that = assigns a value,")
+            print("while == compares two values.")
+            print("\nTanvir: 'Exactly! Nice catch. Looks like you know your")
+            print("way around Python.'")
             correct_answer = True
         else:
             player.energy = player.energy - 10
-
             if player.energy < 0:
                 player.energy = 0
-
             print("\nThat answer is incorrect.")
-            print("You lost 10 energy.")
-            print("Current Energy:", player.energy)
-            print("Tanvir allows you to try the challenge again.")
+            print("You lose 10 energy.")
+            print("Remaining Energy:", player.energy)
+            print("Tanvir lets you inspect the program and try again.")
 
-    print("\nAfter completing the challenge, Tanvir points toward")
-    print("a piece of unfamiliar technology near the equipment.")
-    print("You recognize it as one of your spaceship components.")
-    print("It is the Superposition Core!")
-
+    print("\nAfter completing the challenge, Tanvir points you toward a")
+    print("small piece of unfamiliar technology among the equipment")
+    print("recovered near Innovation Hall.")
+    print("You recognize it as one of the components scattered from")
+    print("your spaceship. It's the Superposition Core!")
+    print("\nYou collect the component and add it to your inventory.")
     add_item(player, "Superposition Core")
-
-    print("\nTanvir: 'You should talk to Peggy at Enterprise Hall.'")
-    print("Tanvir: 'She might be able to help with the next part")
-    print("of your journey.'")
+    print("\nTanvir: 'You should talk to Peggy over at Enterprise Hall.")
+    print("She knows quite a bit about what's happening around campus.")
+    print("She might be able to help you with the next part of your")
+    print("journey.'")
     print("\nYou thank Tanvir and continue toward Enterprise Hall.")
 
     show_status(player)
-
     print("\nYou have completed the first three scenes.")
     print("Scene 4 - Enterprise Hall can be added next.")
-
     return 4
 
 
@@ -583,7 +579,6 @@ def continue_story(player, scene_number):
 def main_menu():
     player = None
     scene_number = 0
-
     while True:
         print("\n" + "=" * 45)
         print("ESCAPE FROM MASON MAIN MENU")
@@ -593,11 +588,7 @@ def main_menu():
         print("3. Show Player Information")
         print("4. Quit")
 
-        menu_choice = get_choice(
-            "Choose an option: ",
-            [1, 2, 3, 4]
-        )
-
+        menu_choice = get_choice("Choose an option: ", [1, 2, 3, 4])
         if menu_choice == 1:
             player = new_game()
             scene_number = 2
