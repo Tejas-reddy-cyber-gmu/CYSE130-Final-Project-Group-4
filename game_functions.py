@@ -338,6 +338,9 @@
 #     # Quit
 #     pass
 
+#Lucas: i need this for the way of displaying dialoge im testing, refer to print_scene further below
+import textwrap
+
 # Escape From Mason
 # Scenes 1 through 3 - Talha
 
@@ -392,6 +395,13 @@ def show_status(player):
             print("-", item)
     print("-" * 45)
 
+# Lucas: I'm implemnting a cleaner way to print out scene dialoge using pythons textwrap,
+# you can use it if you like, it goes through a list of dialoge and prints it line by line by utilizing input
+def print_scene(lines):
+            for i, line in enumerate(lines):
+                print("\n" + textwrap.fill(line, width=80))
+                if i < len(lines) - 1:
+                    input()
 
 def new_game():
     print("\n" + "=" * 60)
@@ -561,6 +571,89 @@ def innovation_hall(player):
     print("Scene 4 - Enterprise Hall can be added next.")
     return 4
 
+# Escape from Mason 
+# scenes 4-6; Lucas
+
+def enterprise_hall(player):
+    print("\n" + "=" * 60)
+    print("SCENE 4 - ENTERPRISE HALL: MEETING PEGGY BROUSE")
+    print("=" * 60)
+    input("PRESS ANY KEY TO CONTINUE...")
+
+                
+    #all scene dialogue
+    enterpriseEnterD = [
+        "Following Tanvir's directions, you make your way to Enterprise Hall.",
+        "Near the entrance, you find Peggy, a member of the GMU Cybersecurity Department, checking credentials for people moving through the CTF checkpoint.",
+        '\tPeggy: "Hi! Student ID, please."',
+        "You explain that you don't have a student ID.",
+        '\tPeggy: "You don\'t have an ID? Are you even supposed to be here?"',
+        "You explain that you're an alien who crash-landed on campus, that Professor Saad has your return key, and that you're trying to get to Horizon Hall before sunrise.",
+        "Peggy looks at you with a rather confused expression.",
+        '\tPeggy: "Well, that\'s certainly not an explanation I hear every day. Look, I can\'t just let people through without checking their credentials. But maybe we can work something out."',
+        "Peggy explains that she's misplaced an important item needed to manage one of the CTF checkpoints. She's been looking for it but hasn't had much luck.",
+        '\tPeggy: "If you can help me find it, I can issue you a temporary event pass. That should make getting around campus a little easier."',
+    ]
+
+    peggyAgreeD = [
+        'You agree to help her. After searching the nearby area, you manage to recover the missing item and return it to Peggy.',
+        'Peggy: "There it is! Thank you. I appreciate the help. Here, take this temporary pass. It\'ll help you get through some of the restricted checkpoints."',
+    ]
+
+    peggyDeclineD = [
+        'You decline to help her. Peggy looks disappointed but understands your decision.',
+    ]
+
+    enterprisExitD = [
+        'As you turn to leave, you notice a small device sitting among the equipment near Peggy\'s station. Its design is unmistakably familiar.',
+        'It\'s another piece of your spaceship\'s technology: the Entanglement Matrix.',
+        'You collect it and add it to your inventory.',
+        '\tPeggy: "You should head over to David King Hall next. Mohamed is managing another CTF checkpoint there. He might have something useful for you."',
+        'You thank Peggy and continue toward David King Hall.',
+    ]
+
+    # scene gameplay
+    print_scene(enterpriseEnterD)
+
+    peggyDecision = get_choice("\nDo you agree to help Peggy? (1. Yes, 2. No): ", [1, 2])
+    if peggyDecision == 1:
+        print_scene(peggyAgreeD)
+        add_item(player, "Temporary CTF Pass")
+
+    if peggyDecision == 2:
+        print_scene(peggyDeclineD)
+        
+    print_scene(enterprisExitD)
+    add_item(player, "Entanglement Matrix")
+
+def david_king_hall(player):
+    print("\n" + "=" * 60)
+    print("SCENE 5 - DAVID KING HALL: MEETING MOHAMED GEBRIL")
+    print("=" * 60)
+    input("PRESS ANY KEY TO CONTINUE...")
+
+    #scene dialogue
+    davidKingEnterD = [
+        'You follow Peggy\'s directions and make your way to David King Hall.',
+        'Inside, you find Mohamed, a member of the GMU Cybersecurity Department, managing another CTF checkpoint.',
+        '\tMohamed: "Hey! You\'re the next participant, right? Ready for a challenge?"',
+        'You explain that you\'re not participating in the CTF. You tell him about your spaceship, the missing homing beacon, and your search for Professor Saad.',
+        '\tMohamed: "A spaceship? An alien? And Professor Saad has your key? Sure. You know what, let\'s see what you can do. Maybe this is just an unusually advanced CTF challenge."'
+    ]
+
+    davidKingBattlestartD = [
+        'Mohamed brings up a cybersecurity battle simulation on his computer.'
+        'Mohamed: "Let\'s make this interesting. I\'ll take the Blue Team, and you can try your hand at Red Team operations. Use whatever techniques you\'ve got. Let\'s see if you can get past my defenses!"'
+        'The battle begins.'
+    ]
+
+    print_scene(davidKingEnterD)
+
+    if "Temporary CTF Pass" in player.inventory:
+        print("Mohamed (If CTF is earned): \"Oh, you've got a CTF Pass too? Interesting, that confirms it: you are here for the CTF.")
+
+    print_scene(davidKingBattlestartD)
+
 
 def continue_story(player, scene_number):
     if player is None:
@@ -570,9 +663,11 @@ def continue_story(player, scene_number):
         return johnson_center(player)
     elif scene_number == 3:
         return innovation_hall(player)
+    elif scene_number == 4:
+        return enterprise_hall(player)
+    elif scene_number == 5:
+        return david_king_hall(player)
     else:
-        print("\nThe first three scenes are complete.")
-        print("Scene 4 has not been added yet.\n")
         return scene_number
 
 
