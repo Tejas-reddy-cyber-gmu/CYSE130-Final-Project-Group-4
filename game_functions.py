@@ -339,6 +339,7 @@
 #     pass
 
 #Lucas: i need this for the way of displaying dialoge im testing, refer to print_scene further below
+import random
 import textwrap
 
 # Escape From Mason
@@ -705,6 +706,894 @@ def fenwick(player):
     return 7
 
 
+# ============================================================
+# SCENE 7 - HORIZON HALL & PROFESSOR SAAD
+# ============================================================
+
+def horizon_hall(player):
+    print("\n" + "=" * 60)
+    print("SCENE 7 - Horizon Hall & Professor Saad!")
+    print("=" * 60)
+
+    print("\nYou leave Fenwick Library and make your way toward Horizon Hall.")
+    print("You are now one step closer to recovering your return key.")
+
+    print("\nAs you walk along the path, something catches your attention "
+          "in the bushes nearby.")
+    print("You move closer and notice a strange metallic object "
+          "partially hidden among the leaves.")
+
+    print("\nYou pull it out and recognize it immediately.")
+    print("It's another piece of your spacecraft's technology: "
+          "the Collapse Regulator.")
+
+    print("\nYou now have all three components that were scattered "
+          "during the crash landing.")
+    print("You carefully store the component and continue toward "
+          "Horizon Hall.")
+
+    add_item(player, "Collapse Regulator")
+
+    print("\nWhen you reach the building, you notice that the entrance "
+          "is being monitored as part of the CTF event.")
+
+    if "Temporary CTF Pass" in player.inventory:
+        print("\nYou show your Temporary CTF Pass to the staff member.")
+        print("After checking it, they let you through the restricted entrance.")
+    else:
+        print("\nYou explain that you need to get inside, but the staff "
+              "member refuses to let you through the restricted entrance.")
+        print("You find an alternative entrance, but the detour takes a toll "
+              "on you.")
+
+        player.health = player.health - 15
+        if player.health < 0:
+            player.health = 0
+
+        print("\nYou lose 15 health.")
+        print("Current Health:", player.health)
+
+        if player.health <= 0:
+            defeated_ending(player, "Health Depleted")
+            return 8
+
+    print("\nEventually, you make your way inside Horizon Hall.")
+    print("Professor Saad is somewhere in the building. You need to find "
+          "him and recover your return key.")
+
+    print("\nYou make your way through Horizon Hall, looking for Professor Saad.")
+    print("Eventually, you spot him examining a strange device at a "
+          "nearby workstation.")
+
+    print("\nIt's your homing beacon!")
+
+    print("\nYou approach him and explain that the device belongs to you.")
+    print("You tell him about your spacecraft, your crash landing, "
+          "and how you ended up on campus.")
+
+    print("\nSaad: 'So, let me get this straight. You're telling me you're "
+          "an alien, you crash-landed outside the Johnson Center, and this "
+          "little device is supposed to help you get home?'")
+
+    print("\nYou: 'Yes! That's exactly what I've been trying to explain.'")
+
+    print("\nSaad: 'Interesting. I've heard some creative excuses from "
+          "students, but this one is new.'")
+
+    print("\nYou try to convince him that you're telling the truth, "
+          "but Saad isn't ready to hand over the device.")
+
+    print("\nSaad: 'Look, I can't just give you something I found lying "
+          "around because you claim it's from another planet. If you "
+          "really are an alien, you should be able to prove it.'")
+
+    print("\nSaad gestures toward a nearby testing room.")
+
+    print("\nSaad: 'I've been working on a cybersecurity simulation. "
+          "How about a little challenge? If you can get past my security "
+          "system, I'll return your device.'")
+
+    print("\nYou don't have much of a choice. You need that beacon.")
+
+    print("\nYou follow Saad into the testing room.")
+    print("He activates the simulation, and a three-dimensional digital "
+          "environment forms around you.")
+
+    print("Glowing structures, interconnected pathways, and streams of "
+          "information fill the space around you, creating a virtual "
+          "representation of a computer system.")
+
+    print("\nSaad: 'Welcome to my little testing environment. Everything "
+          "you see represents part of the system's security architecture. "
+          "I'll be defending it, and you'll be trying to get through.'")
+
+    print("\nSaad takes his position in the simulation.")
+
+    print("\nSaad: 'Your health represents the integrity of your system, "
+          "while your energy represents the resources you have available "
+          "to perform attacks. Every move has a different effect, "
+          "so choose carefully.'")
+
+    print("\nA display appears beside you, showing your current health "
+          "and energy.")
+
+    print("\nSaad: 'I'll be using different security mechanisms to defend "
+          "the system. You'll have to find ways around them using your "
+          "own tools and abilities.'")
+
+    print("\nThe environment shifts slightly as several defensive "
+          "structures activate around Saad.")
+
+    print("\nSaad: 'One more thing. Don't assume you'll know what I'm doing "
+          "just by looking at me. I'll give you a hint before each move, "
+          "but figuring out what it means is part of the challenge.'")
+
+    print("\nYou take a moment to examine your available tools.")
+    print("You'll need to use them strategically if you want to get "
+          "through Saad's defenses.")
+
+    print("\nSaad: 'Let's see what you've got. And don't worry, I promise "
+          "this won't count toward your final grade.'")
+
+    print("\nSaad: 'Ready? Let's begin.'")
+
+    show_status(player)
+
+    final_battle(player)
+    return 8
+
+
+# ============================================================
+# PROFESSOR SAAD - MOVE SELECTION AND CLUES
+# ============================================================
+
+def choose_saad_move(available_moves):
+    # Randomly selects one of Professor Saad's moves.
+    return random.choice(available_moves)
+
+
+def get_saad_clue(saad_move):
+    # Prints the clue connected to Saad's selected move.
+
+    if saad_move == "Firewall":
+        print("\nSaad: 'I've made sure there's a barrier between you and my system.'")
+
+    elif saad_move == "DDoS Attack":
+        print("\nSaad: 'I hope you're ready for a lot of traffic coming your way.'")
+
+    elif saad_move == "Malware Injection":
+        print("\nSaad: 'Let's see how well your system handles an unwanted guest.'")
+
+    elif saad_move == "Access Denied":
+        print("\nSaad: 'You might want to reconsider what you're trying to access.'")
+
+    elif saad_move == "Infinite Loop":
+        print("\nSaad: 'You might find yourself repeating the same actions "
+              "before this is over.'")
+
+    elif saad_move == "Counterattack":
+        print("\nSaad: 'You attack my system, but don't forget that I can hit back.'")
+
+    # Pop Quiz intentionally has no clue.
+
+
+# ============================================================
+# PROFESSOR SAAD - DEFENSIVE MOVE HANDLERS
+# ============================================================
+
+def handle_firewall(player_action):
+    # Blocks attacks except SQL Injection.
+
+    if player_action == "SQL Injection":
+        print("\nYour SQL Injection bypasses Saad's Firewall!")
+        return False
+
+    elif player_action in ["Port Scan", "Brute Force"]:
+        print("\nSaad's Firewall blocks your attack!")
+        return True
+
+    return False
+
+
+def handle_access_denied(player_action):
+    # Blocks the player's move or item for one turn.
+    # Cannot block Debugger or Shield.
+
+    if player_action == "Debugger" or player_action == "Shield":
+        print("\nYour", player_action, "cannot be blocked by Access Denied!")
+        return False
+
+    print("\nSaad activates Access Denied!")
+    print("Your", player_action, "has been blocked!")
+    return True
+
+
+def handle_ddos_attack(player):
+    # Removes 15 energy unless Shield is used.
+
+    player.energy = player.energy - 15
+
+    if player.energy < 0:
+        player.energy = 0
+
+    print("\nSaad launches a DDoS Attack!")
+    print("You lose 15 energy.")
+    print("Current Energy:", player.energy)
+
+
+def handle_malware_injection(player, shield_used):
+    # Deals 20 damage, reduced to 10 if Shield is used.
+
+    if shield_used:
+        damage = 10
+        print("\nYour Shield reduces the Malware Injection damage!")
+    else:
+        damage = 20
+
+    player.health = player.health - damage
+    if player.health < 0:
+        player.health = 0
+
+    print("\nSaad launches Malware Injection!")
+    print("You lose", damage, "health.")
+    print("Current Health:", player.health)
+
+
+def handle_counterattack(player, player_action):
+    # Only triggers when the player attacks.
+    # The player's attack still resolves.
+
+    if player_action in ["Port Scan", "Brute Force", "SQL Injection"]:
+        player.health = player.health - 15
+        if player.health < 0:
+            player.health = 0
+
+        print("\nSaad launches a Counterattack!")
+        print("You lose 15 health.")
+        print("Your attack still goes through.")
+        print("Current Health:", player.health)
+
+
+def handle_infinite_loop(player, selected_action):
+    # Player must use Debugger during the same turn.
+    # Returns False if the player successfully escapes.
+    # Returns True if the player becomes trapped.
+
+    if selected_action == "Debugger":
+        print("\nYou quickly activate the Debugger!")
+        print("The Infinite Loop is interrupted!")
+
+        player.inventory.remove("Debugger")
+
+        return False
+
+    print("\nSaad's Infinite Loop takes effect!")
+    print("You are trapped repeating the same actions.")
+    print("GAME OVER!")
+
+    return True
+
+
+def saad_pop_quiz(player):
+    # Correct answer allows the selected action to continue.
+    # Incorrect answer cancels the action and removes 10 energy.
+
+    print("\nSaad: 'Let's see how well you understand Python.'")
+    print("\nWhat is the output of the following code?")
+
+    print("\ndef reset(data):")
+    print("    print(data, end=' ')")
+    print("    data = [0, 0, 0]")
+    print("\ndata = [1, 2, 3, 4, 5]")
+    print("reset(data)")
+    print("print(data)")
+
+    print("\nA) [0, 0, 0] [0, 0, 0]")
+    print("B) [1, 2, 3, 4, 5] [0, 0, 0]")
+    print("C) [1, 2, 3, 4, 5] [1, 2, 3, 4, 5]")
+    print("D) [0, 0, 0] [1, 2, 3, 4, 5]")
+
+    while True:
+        answer = input("\nYour answer (A-D): ").strip().upper()
+        if answer in ["A", "B", "C", "D"]:
+            break
+        print("Please enter A, B, C, or D.")
+
+    if answer == "C":
+        print("\nCorrect! Your action goes through.")
+        return True
+
+    player.energy = player.energy - 10
+
+    if player.energy < 0:
+        player.energy = 0
+
+    print("\nIncorrect! The correct answer was C.")
+    print("Your action is canceled.")
+    print("You lose 10 energy.")
+    print("Current Energy:", player.energy)
+
+    return False
+
+
+# ============================================================
+# PLAYER ITEM HANDLERS
+# ============================================================
+
+def handle_shield(player, saad_move, shield_uses):
+    # Shield is reusable.
+    # Effective uses are successful DDoS blocks and Malware reductions.
+
+    if saad_move == "DDoS Attack":
+        print("\nYour Shield blocks the DDoS Attack!")
+        shield_uses = shield_uses + 1
+
+    elif saad_move == "Malware Injection":
+        print("\nYour Shield reduces Malware Injection damage!")
+        player.health = player.health - 10
+        if player.health < 0:
+            player.health = 0
+        shield_uses = shield_uses + 1
+
+        print("You lose 10 health.")
+        print("Current Health:", player.health)
+
+    else:
+        print("\nYou activate your Shield, but it doesn't block this attack.")
+
+    if shield_uses == 3:
+        player.energy = player.energy + 15
+
+        if player.energy > 100:
+            player.energy = 100
+
+        print("\nYour Shield has successfully defended you 3 times!")
+        print("You gain 15 energy.")
+        print("Current Energy:", player.energy)
+
+        shield_uses = 0
+
+    return shield_uses
+
+
+def handle_energy_drink(player):
+    # Restores 20 energy, up to a maximum of 100.
+    # The Energy Drink is consumed after one use.
+
+    player.energy = player.energy + 20
+
+    if player.energy > 100:
+        player.energy = 100
+
+    player.inventory.remove("Energy Drink")
+
+    print("\nYou use an Energy Drink!")
+    print("You restore 20 energy.")
+    print("Current Energy:", player.energy)
+
+
+# ============================================================
+# QUANTUM SINGULARITY ENGINE
+# ============================================================
+
+def has_all_engine_components(player):
+    # Checks whether the player has all three components.
+
+    if ("Superposition Core" in player.inventory
+        and "Entanglement Matrix" in player.inventory
+        and "Collapse Regulator" in player.inventory):
+
+        return True
+
+    return False
+
+
+def quantum_engine_ready(player):
+    # Engine requires health below 15 and at least 30 energy.
+
+    if (player.health > 0
+        and player.health < 15
+        and player.energy >= 30
+        and "Quantum Singularity Engine" in player.inventory):
+
+        return True
+
+    return False
+
+
+def combine_quantum_engine(player):
+    # Combines the three components into the Quantum Singularity Engine.
+
+    if has_all_engine_components(player):
+        player.inventory.remove("Superposition Core")
+        player.inventory.remove("Entanglement Matrix")
+        player.inventory.remove("Collapse Regulator")
+
+        add_item(player, "Quantum Singularity Engine")
+
+        print("\nThe simulation briefly destabilizes. Saad's defenses are "
+              "momentarily disrupted, leaving an opening in the system.")
+
+        print("\nYou look at the three components you collected during "
+              "your journey: the Superposition Core, Entanglement Matrix, "
+              "and Collapse Regulator. You finally have everything needed.")
+
+        print("\nYou bring the three physical components together. Their "
+              "structures begin aligning, connecting, and synchronizing. "
+              "The Superposition Core forms the center, while the "
+              "Entanglement Matrix and Collapse Regulator connect around it. "
+              "The separate pieces merge into a single device: the "
+              "Quantum Singularity Engine.")
+
+        print("\nThe Engine comes together, but it remains dormant. It is "
+              "now available for you to use, but you still need enough "
+              "resources to activate it.")
+
+        print("\nTo understand what you're holding, you would have to "
+              "understand a civilization that has moved far beyond "
+              "humanity's current understanding of physics. Your people "
+              "have mastered the relationship between classical and "
+              "quantum mechanics. Concepts such as superposition, "
+              "entanglement, and wave-function collapse are not unexplained "
+              "mysteries to them. They understand the underlying principles "
+              "and have learned to engineer technology around them.")
+
+        print("\nHumanity still studies these phenomena individually, "
+              "trying to understand how they fit into a complete picture "
+              "of reality. Your civilization has already moved beyond "
+              "that stage. They understand the fundamental processes "
+              "that govern the reality they inhabit and have learned "
+              "to interact with them.")
+
+        print("\nThe Engine is a product of that understanding.")
+
+        print("\nIt doesn't simply process information faster or launch "
+              "a stronger cyberattack. It can interact directly with "
+              "Saad's simulated system in ways that conventional "
+              "computing cannot account for.")
+
+        print("\nYou continue fighting Saad, using your available attacks "
+              "and items. The Engine remains dormant, waiting until you "
+              "have the resources needed to activate it.")
+
+
+def activate_quantum_engine(player):
+    # Activates the Quantum Singularity Engine.
+
+    print("\nYour system reaches a critical state.")
+    print("Your health has dropped below 15, but you still have "
+          "at least 30 energy remaining.")
+
+    print("\nYou finally meet the conditions needed to use the "
+          "Quantum Singularity Engine.")
+
+    print("\nYou select the Engine.")
+
+    print("\nIt activates.")
+
+    print("\nThe Engine begins interacting with the environment at a "
+          "level Saad's system cannot understand. It identifies the "
+          "relationships between the system's components, its security "
+          "mechanisms, and the processes holding everything together.")
+
+    print("\nIt then interacts with the system at a much deeper level, "
+          "overriding the mechanisms that Saad relies on to maintain control.")
+
+    print("\nThe effects are immediate.")
+
+    print("\nThe firewalls collapse. Access restrictions become meaningless. "
+          "Defensive structures begin shutting down as the Engine takes "
+          "control of the simulation.")
+
+    print("\nWithin moments, Saad's entire security system is rendered useless.")
+
+
+# ============================================================
+# PLAYER ACTION MENU AND ENERGY CHECK
+# ============================================================
+
+def choose_player_action(player, saad_move):
+    print("\nWhat would you like to do?")
+    print("1. Port Scan (10 damage, 0 energy)")
+    print("2. Brute Force (25 damage, 15 energy)")
+    print("3. SQL Injection (20 damage, 20 energy)")
+
+    print("\nItems:")
+
+    available_choices = [1, 2, 3]
+
+    if "Shield" in player.inventory:
+        print("4. Shield")
+        available_choices.append(4)
+
+    if "Debugger" in player.inventory and saad_move == "Infinite Loop":
+        print("5. Debugger")
+        available_choices.append(5)
+
+    if "Energy Drink" in player.inventory:
+        print("6. Energy Drink")
+        available_choices.append(6)
+
+    if quantum_engine_ready(player):
+        print("7. Quantum Singularity Engine")
+        available_choices.append(7)
+
+    choice = get_choice("Choose your action: ", available_choices)
+
+    if choice == 1:
+        return "Port Scan"
+
+    elif choice == 2:
+        return "Brute Force"
+
+    elif choice == 3:
+        return "SQL Injection"
+
+    elif choice == 4:
+        return "Shield"
+
+    elif choice == 5:
+        return "Debugger"
+
+    elif choice == 6:
+        return "Energy Drink"
+
+    elif choice == 7:
+        return "Quantum Singularity Engine"
+
+
+def check_player_energy(player, player_action):
+    # Checks energy before an attack is allowed to resolve.
+
+    if player_action == "Brute Force":
+        if player.energy < 15:
+            print("\nNot enough energy for Brute Force!")
+            return False
+
+    elif player_action == "SQL Injection":
+        if player.energy < 20:
+            print("\nNot enough energy for SQL Injection!")
+            return False
+
+    return True
+
+
+# ============================================================
+# FINAL BATTLE - ROUND RESOLUTION
+# ============================================================
+
+def resolve_final_round(player, saad_health, player_action, saad_move,
+                        available_moves, shield_uses):
+    # Resolves one round of the final battle.
+    # Returns Saad's health, Shield uses, and a result.
+
+    # Infinite Loop is handled first because Debugger must be used
+    # during the same turn or the player loses.
+    if saad_move == "Infinite Loop":
+        if handle_infinite_loop(player, player_action):
+            return saad_health, shield_uses, "Infinite Loop"
+
+        available_moves.remove("Infinite Loop")
+        combine_quantum_engine(player)
+
+        return saad_health, shield_uses, None
+
+    # Access Denied can block items and special actions, except
+    # Debugger and Shield.
+    if saad_move == "Access Denied":
+        if handle_access_denied(player_action):
+            return saad_health, shield_uses, None
+
+    # Firewall only blocks offensive attacks.
+    if saad_move == "Firewall":
+        if handle_firewall(player_action):
+            return saad_health, shield_uses, None
+
+    # Pop Quiz can cancel the player's selected action before any item
+    # or attack takes effect.
+    if saad_move == "Pop Quiz":
+        if not saad_pop_quiz(player):
+            return saad_health, shield_uses, None
+
+    # Shield handles DDoS and Malware directly. Do not apply those
+    # attacks a second time after the Shield handles them.
+    if player_action == "Shield":
+        shield_uses = handle_shield(player, saad_move, shield_uses)
+
+    elif saad_move == "DDoS Attack":
+        handle_ddos_attack(player)
+
+    elif saad_move == "Malware Injection":
+        handle_malware_injection(player, False)
+
+    # Counterattack damages the player, but the player's attack
+    # still resolves later in this function.
+    if saad_move == "Counterattack":
+        handle_counterattack(player, player_action)
+
+    # The Engine is not a normal attack. Check its requirements again
+    # after Saad's move has resolved.
+    if player_action == "Quantum Singularity Engine":
+        if quantum_engine_ready(player):
+            activate_quantum_engine(player)
+            return saad_health, shield_uses, "Victory"
+
+        print("\nThe Engine cannot activate because you no longer "
+              "meet its health and energy requirements.")
+        return saad_health, shield_uses, None
+
+    # Re-check energy after Saad's move (such as DDoS Attack) before
+    # executing an attack that costs energy.
+    if (player_action in ["Brute Force", "SQL Injection"]
+            and not check_player_energy(player, player_action)):
+        print("Your", player_action, "attack could not be executed.")
+
+    # Resolve the player's selected attack or item.
+    elif player_action == "Port Scan":
+        saad_health = saad_health - 10
+
+        print("\nYou launch a Port Scan!")
+        print("Saad loses 10 health.")
+
+    elif player_action == "Brute Force":
+        player.energy = player.energy - 15
+        saad_health = saad_health - 25
+
+        print("\nYou launch a Brute Force attack!")
+        print("Saad loses 25 health.")
+        print("You use 15 energy.")
+
+    elif player_action == "SQL Injection":
+        player.energy = player.energy - 20
+        saad_health = saad_health - 20
+
+        print("\nYou launch an SQL Injection attack!")
+        print("Saad loses 20 health.")
+        print("You use 20 energy.")
+
+    elif player_action == "Energy Drink":
+        handle_energy_drink(player)
+
+    print("\nProfessor Saad's Health:", saad_health)
+    print("Your Health:", player.health)
+    print("Your Energy:", player.energy)
+
+    return saad_health, shield_uses, None
+
+
+# ============================================================
+# FINAL BATTLE - MAIN LOOP
+# ============================================================
+
+def final_battle(player):
+    # Runs the final battle against Professor Saad.
+
+    saad_health = 120
+
+    available_moves = [
+        "Firewall",
+        "DDoS Attack",
+        "Malware Injection",
+        "Access Denied",
+        "Infinite Loop",
+        "Pop Quiz",
+        "Counterattack"
+    ]
+
+    shield_uses = 0
+
+    print("\nThe simulation begins!")
+    print("Professor Saad's Health:", saad_health)
+
+    while saad_health > 0:
+
+        # Saad selects a move and gives the player a clue.
+        saad_move = choose_saad_move(available_moves)
+        get_saad_clue(saad_move)
+
+        # The player selects an action. If they do not have enough
+        # energy for an attack, they must choose another action.
+        while True:
+            player_action = choose_player_action(player, saad_move)
+
+            if check_player_energy(player, player_action):
+                break
+
+        # Resolve the round after the player has selected a valid action.
+        saad_health, shield_uses, result = resolve_final_round(
+            player, saad_health, player_action, saad_move,
+            available_moves, shield_uses
+        )
+
+        if result == "Infinite Loop":
+            defeated_ending(player, result)
+            return
+
+        elif result == "Victory":
+            victory_ending(player, used_quantum_engine=True)
+            return
+
+        # Check player defeat before Saad defeat.
+        if player.health <= 0:
+            defeated_ending(player, "Health Depleted")
+            return
+
+        if saad_health <= 0:
+            victory_ending(player, used_quantum_engine=False)
+            return
+
+
+# ============================================================
+# ENDINGS
+# ============================================================
+
+def victory_ending(player, used_quantum_engine=False):
+    # Handles the successful ending of the game for both normal combat
+    # victory and Quantum Singularity Engine activation.
+
+    print("\nThe simulation disappears, leaving you and Saad "
+          "back in the testing room.")
+
+    if used_quantum_engine:
+        print("\nSaad: 'What... what was that?'")
+
+        print("\nSaad approaches the device, examining it closely. He turns "
+              "it over, trying to understand its construction.")
+
+        print("\nSaad: 'I've never seen anything like this. I don't even "
+              "recognize the principles behind its operation.'")
+
+        print("\nHe looks at you, then back at the Engine.")
+
+        print("\nSaad: 'This isn't just advanced technology. This is something "
+              "we haven't even begun to understand.'")
+
+        print("\nFor the first time, Saad begins to realize that your story "
+              "might actually be true.")
+
+        print("\nSaad carefully places the Engine back on the workstation. "
+              "He looks at you again, this time with a completely "
+              "different expression.")
+
+        print("\nSaad: 'Wait a minute. If this technology is real, then where "
+              "exactly did you say you came from?'")
+
+        print("\nYou: 'I already told you. I'm from " + player.planet +
+              ". I crashed outside the Johnson Center, and I've been trying "
+              "to get this device back ever since.'")
+
+        print("\nSaad: 'And you expect me to believe that all three of those "
+              "components came from your spacecraft?'")
+
+        print("\nYou: 'Yes! That's why I've been looking for them!'")
+
+        print("\nSaad pauses for a moment, looking between you and the Engine.")
+
+        print("\nSaad: 'Well, I suppose I owe you an apology. I wasn't expecting "
+              "to encounter extraterrestrial technology while running "
+              "a cybersecurity challenge.'")
+    else:
+        print("\nSaad steps back from his workstation, looking genuinely "
+              "impressed.")
+
+        print("\nSaad: 'Well, you actually made it through my security system.'")
+
+        print("\nSaad: 'Not many people could have kept up with all of those "
+              "defenses.'")
+
+        print("\nHe glances at you thoughtfully, recalling what you told him "
+              "about crashing near the Johnson Center and coming from "
+              + player.planet + ".")
+
+        print("\nSaad: 'I'm still not sure I understand everything about where "
+              "you came from, but you proved yourself in the simulation—and "
+              "clearly this device means a lot to you.'")
+
+        print("\nSaad: 'I promised I'd return it if you beat my challenge.'")
+
+    print("\nHe walks back to his workstation and picks up your homing beacon.")
+
+    print("\nSaad: 'Here. I believe this belongs to you.'")
+
+    print("\nYou take the device from him. Finally, you have your return key!")
+
+    print("\nYou rush out of Horizon Hall and make your way back to the "
+          "open area outside the building.")
+
+    print("\nYou activate your homing beacon, and a signal is sent to "
+          "your spacecraft with your exact location.")
+
+    print("\nFor a moment, nothing happens.")
+
+    print("\nThen, a familiar signal appears on your device. Your crew "
+          "has received your transmission!")
+
+    print("\nA few minutes later, your spacecraft arrives above campus. "
+          "A beam of light surrounds you as the ship begins pulling you aboard.")
+
+    print("\nYou look down at the campus one last time. What was supposed "
+          "to be a simple trip to Earth turned into quite an adventure.")
+
+    print("\nAs the spacecraft takes off, you finally relax. You're going home.")
+
+    print("\n" + "=" * 60)
+    print("MISSION COMPLETE!")
+    print("=" * 60)
+
+
+def defeated_ending(player, loss_reason):
+    # Handles defeat when health runs out or the player is trapped.
+
+    print("\n" + "=" * 60)
+    print("GAME OVER")
+    print("=" * 60)
+    print("Reason for defeat:", loss_reason)
+
+    tips = []
+    has_shield = "Shield" in player.inventory
+    has_debugger = "Debugger" in player.inventory
+    has_engine = "Quantum Singularity Engine" in player.inventory
+    engine_components = (
+        "Superposition Core",
+        "Entanglement Matrix",
+        "Collapse Regulator",
+    )
+    missing_components = [] if has_engine else [
+        item for item in engine_components if item not in player.inventory
+    ]
+
+    if loss_reason == "Infinite Loop":
+        if has_debugger:
+            tips.append(
+                "When Saad uses Infinite Loop, you must select the Debugger "
+                "during that same turn to escape."
+            )
+        else:
+            tips.append(
+                "You are missing the Debugger, which is essential for "
+                "surviving Saad's Infinite Loop."
+            )
+    elif loss_reason == "Health Depleted" or player.health <= 0:
+        if has_shield:
+            tips.append(
+                "Preserve your health and use the Shield strategically "
+                "against Saad's attacks."
+            )
+        else:
+            tips.append(
+                "Preserve your health during the battle and avoid "
+                "unnecessary damage."
+            )
+
+    if player.energy < 15 or loss_reason in ("Energy Depleted", "Low Energy"):
+        tips.append(
+            "Port Scan costs no energy, while Brute Force (15) and SQL "
+            "Injection (20) consume energy. Manage your energy carefully."
+        )
+
+    if not has_shield:
+        tips.append(
+            "You are missing the Shield, which blocks DDoS attacks and "
+            "reduces Malware Injection damage."
+        )
+
+    if not has_debugger and not has_engine and loss_reason != "Infinite Loop":
+        tips.append(
+            "You are missing the Debugger, which is essential for "
+            "surviving Saad's Infinite Loop."
+        )
+
+    if missing_components:
+        tips.append(
+            "Missing Quantum Engine component(s): "
+            + ", ".join(missing_components)
+            + ". Collecting all three and using the Debugger against Infinite "
+            "Loop allows you to assemble the Quantum Singularity Engine."
+        )
+
+    print("\nHelpful Tips:")
+    for tip in tips[:3]:
+        print("-", tip)
 
 
 def continue_story(player, scene_number):
@@ -721,6 +1610,11 @@ def continue_story(player, scene_number):
         return david_king_hall(player)
     elif scene_number == 6:
         return fenwick(player)
+    elif scene_number == 7:
+        return horizon_hall(player)
+    elif scene_number == 8:
+        print("\nThe story has already ended. Start a new game to play again.\n")
+        return scene_number
     else:
         return scene_number
 
