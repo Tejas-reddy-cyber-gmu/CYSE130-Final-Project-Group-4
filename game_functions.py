@@ -395,7 +395,7 @@ def show_status(player):
             print("-", item)
     print("-" * 45)
 
-# Lucas: I'm implemnting a cleaner way to print out scene dialoge using pythons textwrap,
+# Lucas: I'm implementing a cleaner way to print out scene dialoge using pythons textwrap,
 # you can use it if you like, it goes through a list of dialoge and prints it line by line by utilizing input
 def print_scene(lines):
             for i, line in enumerate(lines):
@@ -625,6 +625,7 @@ def enterprise_hall(player):
         
     print_scene(enterprisExitD)
     add_item(player, "Entanglement Matrix")
+    return 5
 
 def david_king_hall(player):
     print("\n" + "=" * 60)
@@ -632,7 +633,7 @@ def david_king_hall(player):
     print("=" * 60)
     input("PRESS ANY KEY TO CONTINUE...")
 
-    #scene dialogue
+    #scene 5 dialogue
     davidKingEnterD = [
         'You follow Peggy\'s directions and make your way to David King Hall.',
         'Inside, you find Mohamed, a member of the GMU Cybersecurity Department, managing another CTF checkpoint.',
@@ -642,17 +643,68 @@ def david_king_hall(player):
     ]
 
     davidKingBattlestartD = [
-        'Mohamed brings up a cybersecurity battle simulation on his computer.'
-        'Mohamed: "Let\'s make this interesting. I\'ll take the Blue Team, and you can try your hand at Red Team operations. Use whatever techniques you\'ve got. Let\'s see if you can get past my defenses!"'
+        'Mohamed brings up a cybersecurity battle simulation on his computer.',
+        'Mohamed: "Let\'s make this interesting. I\'ll take the Blue Team, and you can try your hand at Red Team operations. Use whatever techniques you\'ve got. Let\'s see if you can get past my defenses!"',
         'The battle begins.'
     ]
 
     print_scene(davidKingEnterD)
 
     if "Temporary CTF Pass" in player.inventory:
-        print("Mohamed (If CTF is earned): \"Oh, you've got a CTF Pass too? Interesting, that confirms it: you are here for the CTF.")
+        print("\nMohamed: \"Oh, you've got a CTF Pass too? Interesting, that confirms it: you are here for the CTF.")
 
     print_scene(davidKingBattlestartD)
+
+    return 6
+
+    # TODO david King Combat encounter
+
+def fenwick(player):
+    print("\n" + "=" * 60)
+    print("SCENE 6 - FENWICK LIBRARY: THE DEBUGGER")
+    print("=" * 60)
+    input("PRESS ANY KEY TO CONTINUE...")
+
+    # scene 6 dialogue
+    fenwickEnterD = [
+    'You make your way to Fenwick Library, hoping to find something that can help you prepare for your encounter with Professor Saad.',
+    'As you explore the library, you come across a desk with a strange note left beside a computer.',
+    'The note reads:',
+    '\"Professor Saad\'s security system has one weakness. It relies heavily on an Infinite Loop. Find a way to interrupt the loop, and you may have a chance against him."',
+    'Beside the note, you notice a small locked storage box. The computer on the desk displays a Python challenge.',
+    ]
+    fenwickCorrectD = [
+        'You carefully trace the function and select your answer.',
+        'The computer accepts your response, and the storage box unlocks.',
+        'Inside, you find two items: an Energy Drink and a strange-looking device labeled Debugger.',
+        'You pick up both items.',
+        'The note\'s warning now makes sense. The Debugger appears to be designed specifically to interrupt and neutralize infinite loops. It could be extremely useful against Saad.',
+        'You take a moment to prepare yourself before heading toward Horizon Hall.',
+    ]
+
+    # Scene 6 Gameplay
+    print_scene(fenwickEnterD)
+
+    correct_answer = False
+    while correct_answer == False:
+        print("\n\nWhat is the output of the following code?\n lst = [1, 2, 3]\n new_lst = lst.append(1)\n print(new_lst)\n print(lst)\n")
+        computerChallenge = get_choice("1) None /n [1, 2, 3, 1]\n2) None /n  [1, 2, 3]\n3) [1, 2, 3, 1] /n [1, 2, 3]\n4) Error\n", [1, 2, 3, 4])
+        if computerChallenge == 1:
+            correct_answer = True
+            print_scene(fenwickCorrectD)
+            add_item(player, "Energy Drink")
+            add_item(player, "Debugger")
+        else: 
+            player.energy = player.energy - 10
+            if player.energy < 0:
+                player.energy = 0
+            print("\nThat answer is incorrect.")
+            print("You lose 10 energy.")
+            print("Remaining Energy:", player.energy)
+            input("The Computer beeps in disapointment: \"PRESS ENTER TO TRY AGAIN\"")
+    return 7
+
+
 
 
 def continue_story(player, scene_number):
@@ -667,6 +719,8 @@ def continue_story(player, scene_number):
         return enterprise_hall(player)
     elif scene_number == 5:
         return david_king_hall(player)
+    elif scene_number == 6:
+        return fenwick(player)
     else:
         return scene_number
 
