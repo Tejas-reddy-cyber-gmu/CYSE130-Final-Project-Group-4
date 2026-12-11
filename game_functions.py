@@ -649,6 +649,17 @@ def david_king_hall(player):
         'The battle begins.'
     ]
 
+    davidKingBattleWinD = [
+        'After several rounds, you finally break through his defenses and win the simulation.',
+        '\tMohamed: "Not bad! You\'ve got some great skills. Professor Saad won\'t make it easy, though. You\'ll need every advantage you can get."',
+        '\tMohamed hands you a small defensive device.',
+        '\tMohamed: "Here, take this. It\'s a portable shield prototype we\'ve been testing for the CTF. It might come in handy if things get rough with Saad. It blocks a certain amount of damage for each of Saad\'s attacks and if you use the shield 3 times effectively you gain 15 energy!“',
+        'You add the Shield to your inventory.',
+        '\tMohamed: "Since this was just a practice battle, I\'ll make sure you are full health before you head out. You\'ll need it for what\'s ahead."',
+        '\tMohamed: "If you\'re looking for Professor Saad, your next stop should be Fenwick Library. There might be something there that can help you prepare for what\'s ahead."',
+        'You thank Mohamed and head toward Fenwick Library.'
+    ]
+
     print_scene(davidKingEnterD)
 
     if "Temporary CTF Pass" in player.inventory:
@@ -656,9 +667,111 @@ def david_king_hall(player):
 
     print_scene(davidKingBattlestartD)
 
+    while True:
+        battle_won = davidkingbattle(player)
+
+        if battle_won:
+            break
+
+        print("\nYou have been defeated by Mohamed.")
+        print("But Mohamed belives in your potential, and lets you try again")
+        player.health = 100
+
+    print_scene(davidKingBattleWinD)
+    add_item(player, "Shield")
+    player.health = 100
     return 6
 
-    # TODO david King Combat encounter
+def choose_mohamed_move():
+    return random.choice(["Firewall", "Access Denied", "Counterattack"])
+
+def choose_player_attack(player):
+    print("\nWhat would you like to do?")
+    print("1. Port Scan (10 damage, 0 energy)")
+    print("2. Brute Force (25 damage, 15 energy)")
+    print("3. SQL Injection (20 damage, 20 energy)")
+
+    available_choices = [1,2,3]
+    choice = get_choice("Choose your action: ", available_choices)
+
+    if choice == 1:
+        return "Port Scan"
+
+    elif choice == 2:
+        return "Brute Force"
+
+    elif choice == 3:
+        return "SQL Injection"
+
+def resolve_mohamed_round(player, mohamed_health, player_attack, mohamed_move):
+    print("\nYou chose:", player_attack)
+    print("Mohamed chose:", mohamed_move)
+
+    if player_attack == "Port Scan":
+        damage = 10
+        energy_cost = 0
+
+    elif player_attack == "Brute Force" and player.energy >= 15:
+        damage = 25
+        energy_cost = 15
+
+    elif player_attack == "SQL Injection" and player.energy>= 20:
+        damage = 20
+        energy_cost = 20
+
+    else:
+        print("\nYou don't have enough energy for that attack!")
+        damage = 0
+        energy_cost = 0
+
+    # Apply Mohamed's move effects
+    if mohamed_move == "Firewall":
+        if player_attack != "SQL Injection":
+            print("\nMohamed's Firewall blocked your attack!")
+            damage = 0
+
+    elif mohamed_move == "Access Denied":
+        print("\nMohamed's Access Denied blocked your action!")
+        damage = 0
+
+    elif mohamed_move == "Counterattack":
+        counter_damage = 10
+        print("\nMohamed's Counterattack hits you for", counter_damage, "damage!")
+        player.health -= counter_damage
+
+    # Update Mohamed's health and player's energy
+    mohamed_health -= damage
+    player.energy -= energy_cost
+
+    if player.energy < 0:
+        player.energy = 0
+
+    print("\nYou dealt", damage, "damage to Mohamed.")
+    print("Mohamed's remaining health:", mohamed_health)
+    print("Your remaining energy:", player.energy)
+    print("Your remaining health:", player.health)
+
+    if mohamed_health <= 0 :
+        return mohamed_health, "Victory"
+
+    return mohamed_health, None
+
+def davidkingbattle(player):
+    mohamed_health = 60
+
+    while mohamed_health > 0:
+        player_attack = choose_player_attack(player)
+        mohamed_move = choose_mohamed_move()
+
+        mohamed_health, result = resolve_mohamed_round(player, mohamed_health, player_attack, mohamed_move)
+
+        if player.health <= 0:
+            print("\nYou have been defeated by Mohamed.")
+            return False
+        
+        if result == "Victory":
+            return True
+
 
 def fenwick(player):
     print("\n" + "=" * 60)
