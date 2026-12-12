@@ -569,7 +569,7 @@ def innovation_hall(player):
 
     show_status(player)
     print("\nYou have completed the first three scenes.")
-    print("Scene 4 - Enterprise Hall can be added next.")
+    print("Choose Continue Story to begin scene 4 - Enterprise Hall")
     return 4
 
 # Escape from Mason 
@@ -729,13 +729,15 @@ def resolve_mohamed_round(player, mohamed_health, player_attack, mohamed_move):
         if player_attack != "SQL Injection":
             print("\nMohamed's Firewall blocked your attack!")
             damage = 0
+            energy_cost += 10
+            print("Mohammed's Firewall drains 10 energy.")
 
     elif mohamed_move == "Access Denied":
         print("\nMohamed's Access Denied blocked your action!")
         damage = 0
 
     elif mohamed_move == "Counterattack":
-        counter_damage = 10
+        counter_damage = 15
         print("\nMohamed's Counterattack hits you for", counter_damage, "damage!")
         player.health -= counter_damage
 
@@ -802,7 +804,7 @@ def fenwick(player):
     correct_answer = False
     while correct_answer == False:
         print("\n\nWhat is the output of the following code?\n lst = [1, 2, 3]\n new_lst = lst.append(1)\n print(new_lst)\n print(lst)\n")
-        computerChallenge = get_choice("1) None /n [1, 2, 3, 1]\n2) None /n  [1, 2, 3]\n3) [1, 2, 3, 1] /n [1, 2, 3]\n4) Error\n", [1, 2, 3, 4])
+        computerChallenge = get_choice("1) None \n [1, 2, 3, 1]\n2) None \n  [1, 2, 3]\n3) [1, 2, 3, 1] \n [1, 2, 3]\n4) Error\n", [1, 2, 3, 4])
         if computerChallenge == 1:
             correct_answer = True
             print_scene(fenwickCorrectD)
@@ -1467,6 +1469,7 @@ def resolve_final_round(player, saad_health, player_action, saad_move,
     elif player_action == "Energy Drink":
         handle_energy_drink(player)
 
+    saad_health = max(0, saad_health)
     print("\nProfessor Saad's Health:", saad_health)
     print("Your Health:", player.health)
     print("Your Energy:", player.energy)
