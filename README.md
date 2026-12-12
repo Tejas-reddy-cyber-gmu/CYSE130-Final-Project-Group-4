@@ -43,7 +43,7 @@ You will collect items throughout the game. To check your inventory choose show 
 - Energy Drink: adds 20 energy but it is one time use.
 
 ## Endings
-This game can end in twi different ways depending on the choices you make and how do you use the items you have.
+This game can end in two different ways depending on the choices you make and how do you use the items you have.
 
 The game is lost iff you are defeated in the final battle. Some enemies can also defeat you if you did not react to them in time.
 
